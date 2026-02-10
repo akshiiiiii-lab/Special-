@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Will You Be My Valentine 💘</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&display=swap');
+
+body{
+  margin:0;
+  height:100vh;
+  /* INITIAL background image */
+  background:
+    linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+    url("kiss-bg.jpg"); /* place kiss-bg.jpg in your repo */
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:"Copperplate","Copperplate Gothic","Cinzel",serif;
+  overflow:hidden;
+  transition:background 1.2s ease;
+}
+
+/* YES click ke baad background */
+body.yes-bg{
+  background:
+    linear-gradient(rgba(0,0,0,0.25), rgba(0,0,0,0.25)),
+    url("https://drive.google.com/uc?export=view&id=lUC2m0AzLGrwiHkxr"); /* YES click ke baad */
+  background-size:cover;
+  background-position:center;
+}
+
+.card{
+  background:rgba(255,255,255,0.9);
+  padding:30px;
+  border-radius:25px;
+  text-align:center;
+  box-shadow:0 15px 30px rgba(0,0,0,0.35);
+  width:320px;
+  z-index:2;
+}
+
+h1{
+  color:#b11226;
+}
+
+p{
+  font-size:18px;
+  color:#2b2b2b;
+  min-height:60px;
+}
+
+button{
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  font-size:16px;
+  cursor:pointer;
+  margin:10px;
+  font-family:inherit;
+}
+
+#yesBtn{
+  background:#b11226;
+  color:white;
+}
+
+#noBtn{
+  background:#444;
+  color:white;
+  position:relative;
+}
+
+.heart{
+  position:absolute;
+  font-size:22px;
+  animation:float 6s infinite;
+}
+
+@keyframes float{
+  0%{transform:translateY(100vh);opacity:0;}
+  50%{opacity:1;}
+  100%{transform:translateY(-10vh);opacity:0;}
+}
+
+.blast{
+  position:absolute;
+  font-size:26px;
+  animation:blast 2s forwards;
+}
+
+@keyframes blast{
+  0%{transform:scale(0) translateY(0);opacity:1;}
+  100%{transform:scale(1.6) translateY(-180px);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Floating hearts -->
+<div class="heart" style="left:10%;">💗</div>
+<div class="heart" style="left:25%;animation-delay:2s;">💖</div>
+<div class="heart" style="left:40%;animation-delay:4s;">💕</div>
+<div class="heart" style="left:60%;animation-delay:1s;">💞</div>
+<div class="heart" style="left:80%;animation-delay:3s;">💓</div>
+
+<div class="card">
+  <h1>Will you be my Valentine? 💘</h1>
+  <p id="text"></p> <!-- initial text removed -->
+
+  <button id="yesBtn" onclick="yesClick()">YES 💕</button>
+  <button id="noBtn" onclick="noClick()">NO 🙃</button>
+</div>
+
+<!-- 🎶 YouTube Hidden Music -->
+<iframe id="ytMusic" width="0" height="0"
+src="https://www.youtube.com/embed/rTuxUAuJRyY?start=39&end=60&autoplay=1&loop=1&playlist=rTuxUAuJRyY"
+title="YouTube Music Player" frameborder="0"
+allow="autoplay; encrypted-media"></iframe>
+
+<script>
+let noCount = 0;
+
+const noTexts = [
+  "are u sure?",
+  "iloveyouuu so muchh abhiiiii",
+  "handsome pls",
+  "I'll buy u chicken biryani",
+  "pls pookie",
+  "but :(",
+  "I'm going to die",
+  "Yepp I'm dead",
+  "u are talking to akshita's ghost",
+  "pls babee",
+  "no :("
+];
+
+const musicFrame = document.getElementById("ytMusic");
+
+/* Typewriter function */
+function typeWriter(element, text, speed = 90){
+  element.innerText = "";
+  let i = 0;
+  const interval = setInterval(()=>{
+    if(i < text.length){
+      element.innerText += text.charAt(i);
+      i++;
+    } else {
+      clearInterval(interval);
+    }
+  }, speed);
+}
+
+function noClick(){
+  if(noCount < noTexts.length){
+    document.getElementById("text").innerText = noTexts[noCount];
+    noCount++;
+  } else {
+    const noBtn = document.getElementById("noBtn");
+    noBtn.style.position = "absolute";
+    noBtn.style.top = Math.random()*80 + "%";
+    noBtn.style.left = Math.random()*80 + "%";
+  }
+}
+
+function yesClick(){
+  const textEl = document.getElementById("text");
+
+  document.body.classList.add("yes-bg"); // background change
+  document.getElementById("noBtn").style.display="none";
+
+  typeWriter(
+    textEl,
+    "I love you so much ❤️ You're mine forever 💋",
+    90
+  );
+
+  // Heart blast animation
+  for(let i=0;i<25;i++){
+    const h = document.createElement("div");
+    h.className = "blast";
+    h.innerText = "💖";
+    h.style.left = Math.random()*100 + "%";
+    h.style.top = "60%";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),2000);
+  }
+}
+</script>
+
+</body>
+</html>
